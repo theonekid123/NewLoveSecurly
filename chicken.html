@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Themed Website</title>
+    <style>
+        :root {
+            --primary: #8b008b;
+            --secondary: #4b0082;
+            --glow-start: rgba(139, 0, 139, 0.6);
+            --glow-mid: rgba(75, 0, 130, 0.4);
+            --shadow: rgba(139, 0, 139, 0.5);
+            --hover-shadow: rgba(139, 0, 139, 0.8);
+            --nav-shadow: rgba(128, 0, 128, 0.2);
+        }
+
+        /* Modern dark theme with enhanced glow */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Enhanced purple glow background with pulse */
+        .glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 100%, var(--glow-start) 0%, var(--glow-mid) 30%, rgba(0, 0, 0, 0) 70%);
+            pointer-events: none;
+            z-index: -1;
+            animation: pulse 3s ease-in-out infinite;
+            filter: blur(5px);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.05);
+            }
+        }
+
+        /* Navigation bar */
+        nav {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 10px var(--nav-shadow);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav li {
+            margin: 0 15px;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        nav button:hover {
+            background: rgba(var(--primary-rgb), 0.3);
+            color: #fff;
+        }
+
+        nav button.cog {
+            font-size: 24px;
+            padding: 10px;
+        }
+
+        /* Main content area */
+        #main-content {
+            padding-top: 60px; /* Space for nav bar */
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px var(--shadow), 0 0 25px var(--shadow);
+        }
+
+        h1 span {
+            background: linear-gradient(45deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 20px;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .get-started {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--shadow);
+            transition: box-shadow 0.3s;
+        }
+
+        .get-started:hover {
+            box-shadow: 0 0 30px var(--hover-shadow);
+        }
+
+        .about-blank-btn {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--shadow);
+            transition: box-shadow 0.3s;
+            margin-top: 20px;
+        }
+
+        .about-blank-btn:hover {
+            box-shadow: 0 0 25px var(--hover-shadow);
+        }
+
+        /* Games content area */
+        #games-content {
+            display: none;
+            padding-top: 60px;
+            height: 100vh;
+            text-align: center;
+            overflow-y: auto;
+        }
+
+        #games-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px var(--shadow);
+        }
+
+        #games-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        #games-list button {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--shadow);
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        #games-list button:hover {
+            box-shadow: 0 0 25px var(--hover-shadow);
+            transform: scale(1.05);
+        }
+
+        /* Settings content area */
+        #settings-content {
+            display: none;
+            padding-top: 60px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #settings-content label {
+            margin: 10px 0;
+            display: block;
+        }
+
+        #settings-content input {
+            padding: 8px;
+            width: 300px;
+            max-width: 80%;
+        }
+
+        #settings-content select {
+            padding: 8px;
+            width: 300px;
+            max-width: 80%;
+            margin-bottom: 20px;
+        }
+
+        #settings-content button {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--shadow);
+            transition: box-shadow 0.3s;
+        }
+
+        #settings-content button:hover {
+            box-shadow: 0 0 30px var(--hover-shadow);
+        }
+
+        /* Embed container */
+        #embed-container {
+            display: none;
+            position: fixed;
+            top: 60px; /* Below nav bar */
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 60px);
+            z-index: 5;
+            background: #000;
+        }
+
+        #embed-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow"></div>
+    <nav>
+        <ul>
+            <li><button onclick="showHome()">Home</button></li>
+            <li><button onclick="showEmbed('https://tooeasybuddy.viiic.net/')">Petezah</button></li>
+            <li><button onclick="showEmbed('https://coolmathstuff.erc.hr/')">Chicken</button></li>
+            <li><button onclick="showEmbed('https://level.lab.madhacker.biz/')">Uto</button></li>
+            <li><button onclick="showEmbed('https://ShadowMathLEbron.erc.hr/')">Shadow</button></li>
+            <li><button onclick="showEmbed('https://mathchefart.erc.hr/')">Intersteller</button></li>
+            <li><button onclick="showGames()">Games</button></li>
+            <li style="margin-left: auto;"><button class="cog" onclick="showSettings()">⚙️</button></li>
+        </ul>
+    </nav>
+    <div id="main-content">
+        <h1>Welcome to <span>modern</span>]</h1>
+        <p>Start your unblocking journey today!</p>
+        <button class="get-started">Get Started</button>
+        <button class="about-blank-btn" onclick="openInAboutBlank()">Open in about:blank</button>
+    </div>
+    <div id="games-content">
+        <h2>Popular Games</h2>
+        <div id="games-list">
+            <button onclick="showEmbed('https://pizza-editions.github.io/game/monster-tracks.html')">Monster Tracks</button>
+            <button onclick="showEmbed('https://pizza-editions.github.io/game/crazy-cars.html')">Crazy Cars</button>
+            <button onclick="showEmbed('https://pizza-editions.github.io/game/eugenes-life.html')">Eugene's Life</button>
+            <button onclick="showEmbed('https://pizza-editions.github.io/game/geometry-dash.html')">Geometry Dash</button>
+            <button onclick="showEmbed('https://pizza-editions.github.io/game/stickman-bike.html')">Stickman Bike</button>
+            <button onclick="showEmbed('https://pizza-editions.github.io/game/city-car-driving-stunt-master.html')">City Car Driving: Stunt Master</button>
+            <button onclick="showEmbed('https://pizza-editions.github.io/game/sausage-flip.html')">Sausage Flip</button>
+            <button onclick="showEmbed('https://pizza-editions.github.io/game/blumgi-ball.html')">Blumgi Ball</button>
+            <button onclick="showEmbed('https://pizza-editions.github.io/game/pop-it-master.html')">Pop It Master</button>
+            <button onclick="showEmbed('https://pizza-editions.github.io/game/basketball-stars.html')">Basketball Stars</button>
+        </div>
+    </div>
+    <div id="settings-content">
+        <h2>Settings</h2>
+        <p>Cloak the page to disguise it:</p>
+        <select id="preset">
+            <option value="">Custom</option>
+            <option value="classroom">Google Classroom</option>
+        </select>
+        <label for="page-title">Page Title:</label>
+        <input id="page-title" type="text" placeholder="Enter page title">
+        <label for="favicon-url">Favicon URL:</label>
+        <input id="favicon-url" type="text" placeholder="Enter favicon URL">
+        <button onclick="applyCloak()" style="margin-top: 20px;">Apply Cloak</button>
+
+        <h3 style="margin-top: 40px;">Theme</h3>
+        <select id="theme-select">
+            <option value="purple">Purple</option>
+            <option value="blue">Blue</option>
+            <option value="green">Green</option>
+            <option value="red">Red</option>
+        </select>
+        <button onclick="applyTheme()" style="margin-top: 20px;">Apply Theme</button>
+    </div>
+    <div id="embed-container">
+        <iframe src=""></iframe>
+    </div>
+
+    <script>
+        const main = document.getElementById('main-content');
+        const embed = document.getElementById('embed-container');
+        const games = document.getElementById('games-content');
+        const settings = document.getElementById('settings-content');
+        const iframe = embed.querySelector('iframe');
+        const presetSelect = document.getElementById('preset');
+        const titleInput = document.getElementById('page-title');
+        const faviconInput = document.getElementById('favicon-url');
+        const themeSelect = document.getElementById('theme-select');
+
+        function showEmbed(url) {
+            if (embed.style.display === 'block' && iframe.src === url) {
+                embed.style.display = 'none';
+                main.style.display = 'flex';
+                games.style.display = 'none';
+                settings.style.display = 'none';
+            } else {
+                iframe.src = url;
+                embed.style.display = 'block';
+                main.style.display = 'none';
+                games.style.display = 'none';
+                settings.style.display = 'none';
+            }
+        }
+
+        function showHome() {
+            embed.style.display = 'none';
+            main.style.display = 'flex';
+            games.style.display = 'none';
+            settings.style.display = 'none';
+        }
+
+        function showGames() {
+            embed.style.display = 'none';
+            main.style.display = 'none';
+            games.style.display = 'block';
+            settings.style.display = 'none';
+        }
+
+        function showSettings() {
+            embed.style.display = 'none';
+            main.style.display = 'none';
+            games.style.display = 'none';
+            settings.style.display = 'flex';
+        }
+
+        function applyCloak() {
+            let title = titleInput.value;
+            let favicon = faviconInput.value;
+
+            if (title) {
+                document.title = title;
+            }
+
+            if (favicon) {
+                let link = document.querySelector("link[rel~='icon']");
+                if (!link) {
+                    link = document.createElement('link');
+                    link.rel = 'icon';
+                    document.head.appendChild(link);
+                }
+                link.href = favicon;
+            }
+        }
+
+        presetSelect.addEventListener('change', function() {
+            const preset = this.value;
+            if (preset === 'classroom') {
+                titleInput.value = 'Home - Google Classroom';
+                faviconInput.value = 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Google_Classroom_Logo.svg/512px-Google_Classroom_Logo.svg.png';
+            } else {
+                titleInput.value = '';
+                faviconInput.value = '';
+            }
+        });
+
+        function applyTheme() {
+            const theme = themeSelect.value;
+            let primary, secondary, glowStart, glowMid, shadow, hoverShadow, navShadow, primaryRGB;
+
+            switch (theme) {
+                case 'purple':
+                    primary = '#8b008b';
+                    secondary = '#4b0082';
+                    glowStart = 'rgba(139, 0, 139, 0.6)';
+                    glowMid = 'rgba(75, 0, 130, 0.4)';
+                    shadow = 'rgba(139, 0, 139, 0.5)';
+                    hoverShadow = 'rgba(139, 0, 139, 0.8)';
+                    navShadow = 'rgba(128, 0, 128, 0.2)';
+                    primaryRGB = '139, 0, 139';
+                    break;
+                case 'blue':
+                    primary = '#0000cd';
+                    secondary = '#00008b';
+                    glowStart = 'rgba(0, 0, 205, 0.6)';
+                    glowMid = 'rgba(0, 0, 139, 0.4)';
+                    shadow = 'rgba(0, 0, 205, 0.5)';
+                    hoverShadow = 'rgba(0, 0, 205, 0.8)';
+                    navShadow = 'rgba(0, 0, 128, 0.2)';
+                    primaryRGB = '0, 0, 205';
+                    break;
+                case 'green':
+                    primary = '#008000';
+                    secondary = '#006400';
+                    glowStart = 'rgba(0, 128, 0, 0.6)';
+                    glowMid = 'rgba(0, 100, 0, 0.4)';
+                    shadow = 'rgba(0, 128, 0, 0.5)';
+                    hoverShadow = 'rgba(0, 128, 0, 0.8)';
+                    navShadow = 'rgba(0, 128, 0, 0.2)';
+                    primaryRGB = '0, 128, 0';
+                    break;
+                case 'red':
+                    primary = '#ff0000';
+                    secondary = '#b22222';
+                    glowStart = 'rgba(255, 0, 0, 0.6)';
+                    glowMid = 'rgba(178, 34, 34, 0.4)';
+                    shadow = 'rgba(255, 0, 0, 0.5)';
+                    hoverShadow = 'rgba(255, 0, 0, 0.8)';
+                    navShadow = 'rgba(128, 0, 0, 0.2)';
+                    primaryRGB = '255, 0, 0';
+                    break;
+            }
+
+            document.documentElement.style.setProperty('--primary', primary);
+            document.documentElement.style.setProperty('--secondary', secondary);
+            document.documentElement.style.setProperty('--glow-start', glowStart);
+            document.documentElement.style.setProperty('--glow-mid', glowMid);
+            document.documentElement.style.setProperty('--shadow', shadow);
+            document.documentElement.style.setProperty('--hover-shadow', hoverShadow);
+            document.documentElement.style.setProperty('--nav-shadow', navShadow);
+            document.documentElement.style.setProperty('--primary-rgb', primaryRGB);
+        }
+
+        function openInAboutBlank() {
+            const blankWindow = window.open('about:blank', '_blank');
+            if (blankWindow) {
+                const html = document.documentElement.outerHTML;
+                blankWindow.document.open();
+                blankWindow.document.write(html);
+                blankWindow.document.close();
+            }
+        }
+    </script>
+</body>
+</html>
